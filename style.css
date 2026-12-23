@@ -1,0 +1,22 @@
+:root { --ink:#0f1419; --paper:#f4efe2; --hot:#ff6a3d; --cool:#4cc3dd; }
+* { box-sizing:border-box; } [hidden] { display:none !important; }
+html,body { margin:0; height:100%; overflow:hidden; background:var(--ink); color:var(--paper); font:16px/1.4 "Bahnschrift","DIN Alternate","Segoe UI",sans-serif; user-select:none; -webkit-user-select:none; }
+#view { position:fixed; inset:0; width:100%; height:100%; touch-action:none; }
+#hud { position:fixed; inset:0; pointer-events:none; text-shadow:0 2px 5px #000a; }
+.tl { position:absolute; left:24px; top:18px; display:grid; font-size:20px; font-variant-numeric:tabular-nums; } #place { font-size:56px; line-height:1; }
+#map { position:absolute; right:18px; top:14px; width:min(170px,30vw); height:auto; }
+#message { position:absolute; top:22%; width:100%; padding:0 12px; text-align:center; font-size:clamp(34px,7vw,64px); font-weight:bold; }
+#alert { position:absolute; top:14%; width:100%; text-align:center; font-size:22px; color:#ffc53d; }
+.br { position:absolute; right:24px; bottom:20px; width:230px; text-align:right; } .speed b { font-size:64px; line-height:1; font-variant-numeric:tabular-nums; }
+#item { display:inline-block; padding:6px 16px; border:2px solid #f4efe266; border-radius:6px; background:#0f141999; } #item.full { background:var(--hot); border-color:var(--hot); color:#1d0c05; font-weight:bold; text-shadow:none; }
+.bar { position:relative; height:20px; margin-top:7px; background:#0f1419b3; border-radius:4px; overflow:hidden; font-size:13px; } .bar i { position:absolute; inset:0; transform-origin:left; background:#1f8aa6; } .bar span { position:relative; padding-right:8px; } #armor { background:#3c8f5a; } #armor.low { background:#c8372a; }
+.panel { position:fixed; left:clamp(12px,5vw,72px); top:50%; transform:translateY(-50%); width:min(410px,calc(100% - 24px)); max-height:calc(100% - 20px); overflow:auto; padding:24px; background:#0f1419e6; border-radius:8px; }
+.panel.mid { left:50%; transform:translate(-50%,-50%); width:min(500px,calc(100% - 24px)); }
+h1 { margin:0 0 6px; font-size:44px; line-height:1; } h2 { margin:14px 0 6px; font-size:16px; } p { margin:0 0 10px; }
+button { font:inherit; color:var(--paper); background:#26313a; border:2px solid transparent; border-radius:6px; padding:10px 12px; cursor:pointer; } button:hover { border-color:var(--cool); } button:focus-visible { outline:3px solid var(--cool); outline-offset:2px; }
+.row { display:flex; gap:8px; } .row button { flex:1; } .row button[aria-pressed=true] { background:var(--paper); color:var(--ink); } #colors button { height:38px; padding:0; } #colors button[aria-pressed=true] { outline:3px solid var(--paper); outline-offset:2px; }
+.main,#restart,#quit,#back { width:100%; margin-top:12px; } button.main { background:var(--hot); color:#1d0c05; font-weight:bold; font-size:20px; margin-top:18px; } #best { margin-top:12px; } .keys { font-size:14px; color:#c3cbd0; margin:0; line-height:1.8; } kbd { font:inherit; border:1px solid #73828c; border-radius:4px; padding:0 5px; }
+table { width:100%; border-collapse:collapse; margin:12px 0 4px; font-variant-numeric:tabular-nums; } th { text-align:left; font-weight:normal; color:#aeb9c0; font-size:14px; } td,th { padding:6px 4px; } tr.me td { background:var(--hot); color:#1d0c05; font-weight:bold; }
+#touch { position:absolute; inset:auto 12px 12px; display:flex; justify-content:space-between; align-items:flex-end; } #touch div { display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end; max-width:215px; } #touch button { pointer-events:auto; touch-action:none; min-width:64px; height:60px; background:#0f1419b3; border-color:#f4efe255; }
+#hud:has(#touch:not([hidden])) .br { bottom:160px; }
+@media (max-width:600px) { .keys { display:none; } .tl { left:14px; font-size:16px; } #place { font-size:42px; } .br { right:14px; width:170px; } }

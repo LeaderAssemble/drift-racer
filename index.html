@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drift Racer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Drift Racer game view"></canvas>
+<div id="hud" hidden>
+  <div class="tl"><b id="place"></b><span id="lap"></span><span id="time"></span></div>
+  <canvas id="map" width="260" height="260" aria-hidden="true"></canvas>
+  <div id="message" role="status"></div><div id="alert"></div>
+  <div class="br"><div id="item"></div><div class="speed"><b id="speed"></b> km/h</div>
+    <div class="bar"><i id="nitro"></i><span>Nitro</span></div><div class="bar"><i id="armor"></i><span>Armor</span></div></div>
+  <div id="touch" hidden>
+    <div><button data-key="left" aria-label="Steer left">◀</button><button data-key="right" aria-label="Steer right">▶</button></div>
+    <div><button data-key="item">Fire</button><button data-key="nitro">Nitro</button><button data-key="drift">Drift</button><button data-key="brake">Brake</button><button data-key="gas">Gas</button></div>
+  </div>
+</div>
+<main id="menu" class="panel">
+  <h1>Drift Racer</h1>
+  <p>Three laps, five rivals, live weapons.</p>
+  <h2>Track</h2><div class="row" id="tracks"></div>
+  <h2>Rivals</h2><div class="row" id="levels"><button data-value="easy" aria-pressed="false">Easy</button><button data-value="normal" aria-pressed="true">Normal</button><button data-value="hard" aria-pressed="false">Hard</button></div>
+  <h2>Car</h2><div class="row" id="colors"></div>
+  <button id="start" class="main">Start race</button>
+  <p id="best"></p>
+  <p class="keys"><kbd>W A S D</kbd> or arrows drive, <kbd>Space</kbd> drift, <kbd>Shift</kbd> nitro, <kbd>E</kbd> use weapon<br><kbd>C</kbd> camera, <kbd>R</kbd> reset car, <kbd>M</kbd> music, <kbd>P</kbd> pause</p>
+</main>
+<section id="paused" class="panel mid" hidden><h1>Paused</h1><button id="resume" class="main">Resume</button><button id="restart">Restart race</button><button id="quit">Quit to menu</button></section>
+<section id="result" class="panel mid" hidden><h1 id="resTitle"></h1>
+  <table><thead><tr><th></th><th>Driver</th><th>Time</th><th>Best lap</th><th>Wrecks</th></tr></thead><tbody id="table"></tbody></table>
+  <button id="again" class="main">Race again</button><button id="back">Change track</button></section>
+<script src="game.js"></script>
+</body>
+</html>
